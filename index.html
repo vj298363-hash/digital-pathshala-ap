@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Pathshala</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef4ff;font-family:Arial;color:#172b49}
+header{background:linear-gradient(120deg,#12366d,#2877c7);color:white;text-align:center;padding:25px 12px}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:white;padding:17px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 12px #0001}
+h2{font-size:20px}
+select,button{width:100%;padding:13px;margin:7px 0;border-radius:9px;font-size:16px}
+select{border:1px solid #ccd6e5;background:white}
+button{background:#174d91;color:white;border:0;font-weight:bold}
+.option{background:#edf3ff;color:#17375e;border:1px solid #cbd9ee}
+#picture{text-align:center;font-size:65px;padding:15px;background:#f1f6ff;border-radius:12px}
+#result{font-weight:bold}
+small{color:#68778c}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 DIGITAL PATHSHALA</h1>
+<p>पढ़ेगा भारत, बढ़ेगा भारत</p>
+</header>
+<main>
+<div class="card">
+<h2>🎓 अपनी कक्षा चुनें</h2>
+<select id="grade">
+<option>Nursery</option><option>LKG</option><option>UKG</option>
+<option>Class 1</option><option>Class 2</option>
+<option>Class 3</option><option>Class 4</option>
+<option>Class 5</option><option>Class 6</option>
+<option>Class 7</option><option>Class 8</option>
+<option>Class 9</option><option>Class 10</option>
+<option>Class 11</option><option>Class 12</option>
+</select>
+<h2>🌐 भाषा चुनें</h2>
+<select id="language">
+<option>हिंदी</option><option>English</option>
+<option>বাংলা</option><option>ગુજરાતી</option>
+<option>मराठी</option><option>ਪੰਜਾਬੀ</option>
+<option>தமிழ்</option><option>తెలుగు</option>
+<option>ಕನ್ನಡ</option><option>മലയാളം</option>
+<option>ଓଡ଼ିଆ</option><option>اردو</option>
+<option>संस्कृत</option><option>অসমীয়া</option>
+</select>
+<h2>📖 विषय चुनें</h2>
+<select id="subject">
+<option>गणित</option><option>हिंदी</option>
+<option>English</option><option>विज्ञान</option>
+<option>पर्यावरण अध्ययन</option>
+<option>सामाजिक विज्ञान</option>
+<option>इतिहास</option><option>भूगोल</option>
+<option>कंप्यूटर</option><option>जीव विज्ञान</option>
+<option>भौतिक विज्ञान</option><option>रसायन विज्ञान</option>
+</select>
+<button onclick="startQuiz()">पढ़ाई शुरू करें</button>
+</div>
+
+<div class="card" id="quiz" style="display:none">
+<h2 id="heading">आज का सवाल</h2>
+<div id="picture">🍎</div>
+<p id="question"></p>
+<button onclick="speak()">🔊 सवाल सुनें</button>
+<div id="options"></div>
+<p id="result"></p>
+<button onclick="nextQuestion()">अगला सवाल</button>
+</div>
+
+<div class="card">
+<h2>🎥 वीडियो क्लास</h2>
+<p>हर विषय के लिए शैक्षणिक वीडियो यहाँ जोड़े जाएँगे।</p>
+<button onclick="alert('वीडियो लाइब्रेरी जल्द जोड़ी जाएगी')">वीडियो देखें</button>
+</div>
+
+<div class="card">
+<h2>⭐ Membership</h2>
+<h1>₹299 / 28 दिन</h1>
+<p>सभी विषयों और क्विज का एक्सेस।</p>
+<small>सुरक्षित भुगतान सुविधा अगले चरण में जोड़ी जाएगी।</small>
+</div>
+</main>
+<script>
+const qs=[
+["🍎","2 + 2 कितना होता है?",["2","3","4","5"],2],
+["🌞","दिन में रोशनी कौन देता है?",["चाँद","सूरज","तारे","बादल"],1],
+["🐘","सबसे बड़ा जमीन पर रहने वाला जानवर कौन है?",["बिल्ली","हाथी","कुत्ता","बकरी"],1],
+["🔺","तीन भुजाओं वाली आकृति क्या है?",["वर्ग","वृत्त","त्रिभुज","आयत"],2],
+["🌱","पौधे को बढ़ने के लिए क्या चाहिए?",["पानी","प्लास्टिक","काँच","पत्थर"],0]
+];
+let index=0,score=0,answered=false;
+function startQuiz(){
+index=0;score=0;
+document.getElementById("quiz").style.display="block";
+showQuestion();
+}
+function showQuestion(){
+answered=false;
+let q=qs[index];
+document.getElementById("heading").innerText=
+document.getElementById("grade").value+" - "+document.getElementById("subject").value+" | "+(index+1)+"/"+qs.length;
+document.getElementById("picture").innerText=q[0];
+document.getElementById("question").innerText=q[1];
+document.getElementById("result").innerText="";
+let box=document.getElementById("options");
+box.innerHTML="";
+q[2].forEach((v,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.innerText=(i+1)+". "+v;
+b.onclick=()=>answer(i);
+box.appendChild(b);
+});
+}
+function answer(i){
+if(answered)return;
+answered=true;
+let q=qs[index];
+if(i===q[3]){
+score++;
+document.getElementById("result").innerText="✅ बहुत अच्छा! सही जवाब";
+}else{
+document.getElementById("result").innerText="❌ सही जवाब: "+q[2][q[3]];
+}
+}
+function nextQuestion(){
+if(index<qs.length-1){
+index++;showQuestion();
+}else{
+document.getElementById("question").innerText="आपका स्कोर: "+score+"/"+qs.length;
+document.getElementById("picture").innerText="🏆";
+document.getElementById("options").innerHTML="";
+document.getElementById("result").innerText="क्विज पूरा हुआ!";
+}
+}
+function speak(){
+let q=qs[index];
+let text=q[1]+". विकल्प: "+q[2].join(". ");
+let u=new SpeechSynthesisUtterance(text);
+u.lang=document.getElementById("language").value==="English"?"en-IN":"hi-IN";
+speechSynthesis.cancel();
+speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>
